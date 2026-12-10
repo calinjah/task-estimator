@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Estimator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Task Estimator</h1>
+      <p class="rule">1 Story Point = 1/4 day</p>
+    </header>
+
+    <form id="add-form">
+      <label class="field grow">
+        <span>Task</span>
+        <input id="task-name" type="text" required autocomplete="off" placeholder="e.g. Build login page">
+      </label>
+      <label class="field">
+        <span>Estimate (quarter-days)</span>
+        <span class="quarters">
+          <input id="task-quarters" type="number" min="1" step="1" required placeholder="3">
+          <span class="unit">/4</span>
+        </span>
+      </label>
+      <button type="submit">Add task</button>
+      <p id="estimate-preview" class="preview" aria-live="polite"></p>
+    </form>
+
+    <ul id="task-list"></ul>
+    <p id="empty-state" class="empty">No tasks yet. Add your first one above.</p>
+
+    <section class="total" aria-label="Total">
+      <div><span id="total-days">0</span> <small>days</small></div>
+      <div><span id="total-sp">0</span> <small>SP</small></div>
+    </section>
+  </main>
+
+  <script src="estimator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
